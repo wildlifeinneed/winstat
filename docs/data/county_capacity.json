@@ -407,7 +407,7 @@
         "available": 1,
         "marginal_volunteers": [
           {
-            "availability_note": "Avail after 5PM but varies Mon, Wed, Thurs; Avail varies weekends, Avail Fri 5PM-8PM",
+            "availability_note": "Avail after 5PM but varies Mon, Wed, Thurs; Avail varies weekends, Avail Fri 5PM-8PM; Unavail 1/1/27-4/1/27",
             "connecteam_user": true
           }
         ],
@@ -1154,7 +1154,7 @@
       }
     }
   },
-  "generated_at": "2026-12-02T07:46:12Z",
+  "generated_at": "2026-12-03T12:24:41Z",
   "source_board_id": "9092079933",
   "source_group_id": "topics,group_mkw838ad"
 }
