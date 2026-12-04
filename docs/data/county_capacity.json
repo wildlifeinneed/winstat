@@ -284,8 +284,21 @@
         "total": 0
       },
       "ct_rvs": {
-        "available": 2,
-        "marginal_volunteers": [],
+        "available": 1,
+        "marginal_volunteers": [
+          {
+            "availability_note": "Avail Weekdays, Sat, Afternoon Sun, Can vary",
+            "connecteam_user": true
+          },
+          {
+            "availability_note": "Avail All Week except Unavail Mon 7AM-3PM, Wed 7AM-3PM",
+            "connecteam_user": true
+          },
+          {
+            "availability_note": "Prefer Weekdays, Unavail 12/4-12/16",
+            "connecteam_user": true
+          }
+        ],
         "total": 3
       }
     },
@@ -394,24 +407,14 @@
         "total": 1
       },
       "ct_no_rvs": {
-        "available": 1,
-        "marginal_volunteers": [
-          {
-            "availability_note": "Contact for availability",
-            "connecteam_user": true
-          }
-        ],
-        "total": 1
+        "available": 2,
+        "marginal_volunteers": [],
+        "total": 2
       },
       "ct_rvs": {
-        "available": 1,
-        "marginal_volunteers": [
-          {
-            "availability_note": "Avail after 5PM but varies Mon, Wed, Thurs; Avail varies weekends, Avail Fri 5PM-8PM; Unavail 1/1/27-4/1/27",
-            "connecteam_user": true
-          }
-        ],
-        "total": 1
+        "available": 0,
+        "marginal_volunteers": [],
+        "total": 0
       }
     },
     "Dauphin": {
@@ -1154,7 +1157,7 @@
       }
     }
   },
-  "generated_at": "2026-12-03T12:24:41Z",
+  "generated_at": "2026-12-04T18:53:11Z",
   "source_board_id": "9092079933",
   "source_group_id": "topics,group_mkw838ad"
 }
