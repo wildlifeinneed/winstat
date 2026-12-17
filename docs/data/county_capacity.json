@@ -284,21 +284,8 @@
         "total": 0
       },
       "ct_rvs": {
-        "available": 1,
-        "marginal_volunteers": [
-          {
-            "availability_note": "Avail Weekdays, Sat, Afternoon Sun, Can vary",
-            "connecteam_user": true
-          },
-          {
-            "availability_note": "Avail All Week except Unavail Mon 7AM-3PM, Wed 7AM-3PM",
-            "connecteam_user": true
-          },
-          {
-            "availability_note": "Prefer Weekdays, Unavail 12/4-12/16",
-            "connecteam_user": true
-          }
-        ],
+        "available": 2,
+        "marginal_volunteers": [],
         "total": 3
       }
     },
@@ -1157,7 +1144,7 @@
       }
     }
   },
-  "generated_at": "2026-12-16T19:50:46Z",
+  "generated_at": "2026-12-17T16:23:51Z",
   "source_board_id": "9092079933",
   "source_group_id": "topics,group_mkw838ad"
 }
