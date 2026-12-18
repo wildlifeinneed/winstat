@@ -172,9 +172,9 @@
     },
     "Bucks": {
       "courier": {
-        "available": 2,
+        "available": 3,
         "marginal_volunteers": [],
-        "total": 2
+        "total": 3
       },
       "ct_no_rvs": {
         "available": 1,
@@ -279,14 +279,19 @@
         "total": 7
       },
       "ct_no_rvs": {
-        "available": 0,
-        "marginal_volunteers": [],
-        "total": 0
+        "available": 1,
+        "marginal_volunteers": [
+          {
+            "availability_note": "Avail variable, Not on ConnecTeam",
+            "connecteam_user": false
+          }
+        ],
+        "total": 1
       },
       "ct_rvs": {
         "available": 2,
         "marginal_volunteers": [],
-        "total": 3
+        "total": 2
       }
     },
     "Chester": {
@@ -662,9 +667,9 @@
     },
     "Lehigh": {
       "courier": {
-        "available": 2,
+        "available": 4,
         "marginal_volunteers": [],
-        "total": 3
+        "total": 4
       },
       "ct_no_rvs": {
         "available": 1,
@@ -829,14 +834,18 @@
     },
     "Northampton": {
       "courier": {
-        "available": 0,
+        "available": 1,
         "marginal_volunteers": [
+          {
+            "availability_note": "Avail Thurs, Fri: 1pm-4pm",
+            "connecteam_user": true
+          },
           {
             "availability_note": "Avail Weekends, schedule varies but flexible",
             "connecteam_user": true
           }
         ],
-        "total": 1
+        "total": 2
       },
       "ct_no_rvs": {
         "available": 0,
@@ -940,7 +949,7 @@
         "available": 1,
         "marginal_volunteers": [
           {
-            "availability_note": "Avail varies Weekdays & Weekends, Covers parts of Lackawana, Pike, Monroe, Wayne Co, Resides in Lords Valley, Unavail 11/22-11/28",
+            "availability_note": "Avail varies Weekdays & Weekends, Covers parts of Lackawana, Pike, Monroe, Wayne Co, Resides in Lords Valley,",
             "connecteam_user": true
           }
         ],
@@ -998,9 +1007,14 @@
     },
     "Tioga": {
       "courier": {
-        "available": 0,
-        "marginal_volunteers": [],
-        "total": 0
+        "available": 1,
+        "marginal_volunteers": [
+          {
+            "availability_note": "Avail 9am-1pm, after 4:30pm Weekdays, Weekends",
+            "connecteam_user": true
+          }
+        ],
+        "total": 1
       },
       "ct_no_rvs": {
         "available": 1,
@@ -1020,9 +1034,9 @@
     },
     "Venango": {
       "courier": {
-        "available": 3,
+        "available": 2,
         "marginal_volunteers": [],
-        "total": 3
+        "total": 2
       },
       "ct_no_rvs": {
         "available": 0,
@@ -1144,7 +1158,7 @@
       }
     }
   },
-  "generated_at": "2026-12-17T16:23:51Z",
+  "generated_at": "2026-12-18T16:07:57Z",
   "source_board_id": "9092079933",
   "source_group_id": "topics,group_mkw838ad"
 }
