@@ -168,11 +168,34 @@ git push origin main
 Update `_comment` / `_source_spreadsheet` in `policy.json` to name the new
 sheet.
 
-### 6. Make it live (Worker KV)
+### 6. Make it live (automatic)
 
-The Policy Editor has no file upload, so save the pushed file through the same
-`save_policy` endpoint the editor uses. This keeps the automatic snapshot, so
-the previous version stays restorable in **Version History**.
+Pushing a change to `docs/data/policy.json` runs the **Push policy live**
+workflow (`.github/workflows/push-policy.yml`). It:
+
+1. validates the file,
+2. checks that the live policy equals the **previous** repo version. If it
+   doesn't, someone saved edits in the Policy Editor that the repo lacks; the
+   workflow does NOT overwrite them, opens a GitHub issue listing the counties,
+   and fails. Fix by merging those edits into `policy.json` and pushing again,
+   or re-run the workflow manually (Actions → Push policy live → Run workflow)
+   with **force** checked,
+3. snapshots the current live policy as `policy_snapshot_<time>` (restorable
+   from the Policy Editor's **Version History**),
+4. writes the new policy to KV and reads it back until it matches.
+
+Check it in GitHub → Actions → **Push policy live** (green = live). To roll
+back: Policy Editor → Version History → Restore → Save.
+
+Edits made directly in the Policy Editor are still fine for quick fixes, but
+copy them into `docs/data/policy.json` afterwards (Policy Editor → Download JSON)
+so the next push doesn't stop on them.
+
+#### Manual fallback (if the workflow can't run)
+
+Save the pushed file through the same `save_policy` endpoint the editor uses.
+This keeps the automatic snapshot, so the previous version stays restorable in
+**Version History**.
 
 1. Wait ~1 minute after the push, then open
    `https://wildlifeinneed.github.io/winstat/policy-editor.html`.

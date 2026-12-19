@@ -1,0 +1,176 @@
+# Make docs/data/policy.json LIVE: copy it into the Worker's KV key `policy_json`
+# (what the dispatcher + Policy Editor actually read) whenever a push to main
+# changes it. Replaces the manual "paste a snippet into the Policy Editor
+# console" step of docs/POLICY_UPDATE_PROCESS.md.
+#
+# Safety:
+#   1. GUARD - the live policy must equal the PREVIOUS repo version of
+#      policy.json. If it doesn't, someone saved edits in the Policy Editor
+#      that the repo doesn't have; we refuse to overwrite them and open an
+#      issue instead. (Already-equal-to-new is treated as "nothing to do".)
+#   2. SNAPSHOT - before writing, the current live policy is copied to
+#      `policy_snapshot_<ISO time>`, the same key format the editor's Save
+#      uses, so Policy Editor -> Version History -> Restore still works.
+#   3. VERIFY - after writing, read ?mode=policy back until it matches.
+#
+# AUTH: the same CLOUDFLARE_API_TOKEN secret refresh.yml uses for KV writes.
+name: Push policy live
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/data/policy.json'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Overwrite even if the live policy has Policy Editor edits the repo lacks (a snapshot is still taken)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: push-policy
+  cancel-in-progress: false
+
+env:
+  POLICY_URL: https://pa-wildlife-dispatcher.winstat.workers.dev/?mode=policy
+  KV_NAMESPACE_ID: 43bdd5e237544683b20cdbc61d42dd49
+  CLOUDFLARE_ACCOUNT_ID: 290463cfd0bc273076e8c62678f7c845
+
+jobs:
+  push-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node (for wrangler)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate new policy and find previous version
+        id: prep
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pol"
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("docs/data/policy.json"))
+          if not isinstance(d, dict) or not isinstance(d.get("counties"), dict) or not d["counties"]:
+              sys.exit("ABORT: docs/data/policy.json has no counties object")
+          ok = {"capture", "transport", "rvs_capture"}
+          for name, c in d["counties"].items():
+              if not isinstance(c.get("dispatch_enabled"), bool):
+                  sys.exit(f"ABORT: {name}: dispatch_enabled must be true/false")
+              ai = c.get("allowed_issues", "all")
+              if ai != "all" and not (isinstance(ai, list) and set(ai) <= ok):
+                  sys.exit(f"ABORT: {name}: bad allowed_issues {ai!r}")
+              for t in c.get("referral_targets") or []:
+                  if not set(t.get("for_issues") or []) <= ok:
+                      sys.exit(f"ABORT: {name}: bad for_issues in {t.get('name')!r}")
+          print(f"policy.json OK ({len(d['counties'])} counties)")
+          PY
+          # Previous repo version: the file as of the commit before this push;
+          # for a manual run, the version before the last commit that changed it.
+          if [ -n "${BEFORE:-}" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && git cat-file -e "$BEFORE:docs/data/policy.json" 2>/dev/null; then
+            prev_ref="$BEFORE"
+          else
+            last="$(git log -1 --format=%H -- docs/data/policy.json)"
+            prev_ref="${last}^"
+          fi
+          git show "$prev_ref:docs/data/policy.json" > "$RUNNER_TEMP/pol/prev.json"
+          echo "prev_ref=$prev_ref" >> "$GITHUB_OUTPUT"
+
+      - name: Read live policy and decide
+        id: decide
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 "$POLICY_URL" -o "$RUNNER_TEMP/pol/live.json"
+          python3 - <<'PY'
+          import json, os
+          t = os.environ["RUNNER_TEMP"] + "/pol/"
+          canon = lambda p: json.dumps(json.load(open(p)), sort_keys=True, separators=(",", ":"))
+          live, prev, new = canon(t + "live.json"), canon(t + "prev.json"), canon("docs/data/policy.json")
+          if live == new:
+              action = "noop"
+          elif live == prev or os.environ.get("FORCE") == "true":
+              action = "push"
+          else:
+              action = "conflict"
+              L = json.loads(live)["counties"]; P = json.loads(prev)["counties"]
+              diff = sorted(k for k in set(L) | set(P) if L.get(k) != P.get(k))
+              open(t + "conflict.txt", "w").write(", ".join(diff) or "(top-level fields only)")
+          print("decision:", action)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"action={action}\n")
+          PY
+
+      - name: Snapshot live policy, then write the new one
+        if: steps.decide.outputs.action == 'push'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          ts="$(date -u +%Y-%m-%dT%H:%M:%S.000Z)"
+          python3 -c "import json,sys; json.dump(json.load(open(sys.argv[1])), open(sys.argv[2],'w'), separators=(',',':'), ensure_ascii=False)" \
+            "$RUNNER_TEMP/pol/live.json" "$RUNNER_TEMP/pol/live.min.json"
+          python3 -c "import json,sys; json.dump(json.load(open(sys.argv[1])), open(sys.argv[2],'w'), separators=(',',':'), ensure_ascii=False)" \
+            ../docs/data/policy.json "$RUNNER_TEMP/pol/new.min.json"
+          npx --yes wrangler@3 kv key put --namespace-id="$KV_NAMESPACE_ID" \
+            "policy_snapshot_${ts}" --path="$RUNNER_TEMP/pol/live.min.json"
+          echo "Snapshot saved: policy_snapshot_${ts}"
+          npx --yes wrangler@3 kv key put --namespace-id="$KV_NAMESPACE_ID" \
+            policy_json --path="$RUNNER_TEMP/pol/new.min.json"
+          echo "policy_json updated."
+
+      - name: Verify live policy matches the repo
+        if: steps.decide.outputs.action == 'push'
+        run: |
+          set -euo pipefail
+          # KV is eventually consistent; allow up to ~2 minutes.
+          for i in $(seq 1 12); do
+            curl -fsS -H 'Cache-Control: no-cache' "$POLICY_URL&v=$i$RANDOM" -o "$RUNNER_TEMP/pol/check.json" || true
+            if python3 -c "import json,sys; c=lambda p: json.dumps(json.load(open(p)),sort_keys=True); sys.exit(c(sys.argv[1])!=c(sys.argv[2]))" \
+                 "$RUNNER_TEMP/pol/check.json" docs/data/policy.json 2>/dev/null; then
+              echo "Live policy verified (attempt $i)."; exit 0
+            fi
+            sleep 10
+          done
+          echo "ERROR: live policy still differs from docs/data/policy.json after 2 minutes." >&2
+          exit 1
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTION: ${{ steps.decide.outputs.action }}
+          PREV_REF: ${{ steps.prep.outputs.prev_ref }}
+        run: |
+          set -euo pipefail
+          case "${ACTION:-}" in
+            noop) echo "### Policy already live - nothing to do" >> "$GITHUB_STEP_SUMMARY" ;;
+            push) echo "### Policy pushed live (snapshot taken first)" >> "$GITHUB_STEP_SUMMARY" ;;
+            conflict)
+              counties="$(cat "$RUNNER_TEMP/pol/conflict.txt")"
+              body="The live dispatcher policy (Worker KV) has changes that are not in the repo, so the new docs/data/policy.json was NOT pushed live.
+
+          Counties where live differs from the previous repo version ($PREV_REF): ${counties}
+
+          These were probably saved in the Policy Editor. Merge them into docs/data/policy.json and push again, or re-run the **Push policy live** workflow with **force** checked to overwrite them (the current live version is still snapshotted first and can be restored from Version History)."
+              gh issue create --title "Policy not pushed live: live policy has unsynced edits ($(date -u +%Y-%m-%d))" --body "$body"
+              echo "### Not pushed: live policy has edits the repo lacks (issue opened)" >> "$GITHUB_STEP_SUMMARY"
+              exit 1 ;;
+            *) echo "### Policy push did not complete - see the failed step" >> "$GITHUB_STEP_SUMMARY" ;;
+          esac
