@@ -46,6 +46,22 @@ repo file changes nothing for dispatchers.
 
 ## Steps
 
+### 0. Update your local copy first
+
+GitHub Actions commits fresh Monday data (volunteer counts, rehabbers,
+facilities) to the repo on GitHub every day; your Mac only gets it on a pull.
+Before starting, make sure nothing is half-done (`git status` clean apart from
+untracked scratch), then:
+
+```bash
+cd ~/Projects/PA-Wildlife-Rehab
+git pull --rebase origin main
+```
+
+This gives the audit current Monday counts, brings in any policy commit made
+from another machine, and avoids conflicts when you push at the end. Check
+that the newest "Auto-refresh dispatcher data" commit in `git log` is recent.
+
 ### 1. Save the new sheet and see what changed
 
 Copy the new sheet into `data/` (git-ignored), then diff it against the last
