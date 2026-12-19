@@ -42,3 +42,8 @@ worker/.wrangler/
 # Node test-only deps (jsdom harness for docs/dispatcher.js). Test-only; the
 # served site (docs/) ships no node_modules.
 node_modules/
+
+# WIN dispatcher spreadsheets contain volunteer names + personal phones.
+# Keep local copies here for tools/policy_sheet_diff.py, never commit them.
+# (The March 24 copy predates this rule and is still tracked.)
+data/Spreadsheet of WIN Volunteers*.xlsx

@@ -566,6 +566,14 @@ version you can:
 
 There is also a **Print Policy** button for the working state.
 
+### 4f. Updating from a new WIN spreadsheet
+
+To apply a new version of the dispatcher spreadsheet to every county at once,
+follow [`POLICY_UPDATE_PROCESS.md`](POLICY_UPDATE_PROCESS.md). It covers the
+no-volunteer-PII rule, why facility phones from `facilities.json` override the
+hand-entered spreadsheet numbers, the helper scripts, and how to push the
+result live to the Worker.
+
 ---
 
 ## 5. PAWR Facility Sync

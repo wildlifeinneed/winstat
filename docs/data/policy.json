@@ -1,18 +1,19 @@
 {
-  "_comment": "Per-county WIN dispatch policy, seeded from 'Spreadsheet of WIN Volunteers for dispatchers update March 24.xlsx' (17 sheets, Areas 01-16). Policy is a standing overlay that can only tighten the count-based recommendation (turn a dispatch into a named referral); it never invents a dispatch. County keys match docs/data/county_capacity.json where present. dispatch_enabled is the only required field. allowed_issues is 'all' or a subset of ['capture','transport','rvs_capture']. species_scope null = all species. time_windows reserved for future use.",
-  "_source_spreadsheet": "data/Spreadsheet of WIN Volunteers for dispatchers update March 24.xlsx",
-  "_generated_note": "Hand-transcribed from the Instructions column; referral phone numbers cross-referenced against docs/data/facilities.json and docs/data/rehabbers.json. Phone numbers stored as digit-only strings.",
+  "_comment": "Per-county WIN dispatch policy, seeded from 'Spreadsheet of WIN Volunteers for dispatchers updated Dec 5.xlsx' (17 sheets, Areas 01-16). Policy is a standing overlay that can only tighten the count-based recommendation (turn a dispatch into a named referral); it never invents a dispatch. County keys match docs/data/county_capacity.json where present. dispatch_enabled is the only required field. allowed_issues is 'all' or a subset of ['capture','transport','rvs_capture']. species_scope null = all species. time_windows reserved for future use.",
+  "_source_spreadsheet": "Spreadsheet of WIN Volunteers for dispatchers updated Dec 5.xlsx (not committed: contains volunteer contact details)",
+  "_generated_note": "Hand-transcribed from the Instructions column; referral phone numbers cross-referenced against docs/data/facilities.json and docs/data/rehabbers.json. Phone numbers stored as digit-only strings. Dec 5 update: volunteer names/phones from the sheet are intentionally omitted (public data); \"not on Connecteam\" contacts are pointed to the dispatcher spreadsheet.",
   "counties": {
     "Adams": {
-      "dispatch_enabled": false,
-      "allowed_issues": "all",
+      "dispatch_enabled": true,
+      "allowed_issues": [
+        "transport"
+      ],
       "referral_targets": [
         {
           "name": "PA Game Commission (PGC)",
           "phone": "8337429453",
           "for_issues": [
             "capture",
-            "transport",
             "rvs_capture"
           ]
         },
@@ -30,13 +31,12 @@
           "phone": "7172689574",
           "for_issues": [
             "capture",
-            "transport",
             "rvs_capture"
           ]
         }
       ],
       "species_scope": null,
-      "special_notes": "Do Not Enter Dispatch. No volunteers. Refer other calls to PGC, Raven Ridge (RVS, Waterfowl, Water Birds and Birds of Prey), West Shore Rehabilitation",
+      "special_notes": "Enter dispatch for transports only. W.C. available weekends. Refer capture calls to PGC, Raven Ridge (RVS, Waterfowl, Water Birds and Birds of Prey), West Shore Rehabilitation.",
       "time_windows": null
     },
     "Allegheny": {
@@ -109,26 +109,15 @@
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "time_windows": null
+      "time_windows": null,
+      "special_notes": "A C&T volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them."
     },
     "Bradford": {
       "dispatch_enabled": true,
-      "allowed_issues": [
-        "capture",
-        "transport"
-      ],
-      "referral_targets": [
-        {
-          "name": "PA Game Commission (PGC)",
-          "phone": "8337429453",
-          "notes": "Refer RVS calls here",
-          "for_issues": [
-            "rvs_capture"
-          ]
-        }
-      ],
+      "allowed_issues": "all",
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "No volunteers. Enter dispatch for captures and transports. Refer RVS calls to PGC.",
+      "special_notes": "No volunteers. Enter dispatch for captures, transports and RVS. Before entering dispatch, contact Kelly (Area Coordinator) to see if volunteers from another county can respond.",
       "time_windows": null
     },
     "Bucks": {
@@ -136,14 +125,16 @@
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "time_windows": null
+      "time_windows": null,
+      "special_notes": "A C&T volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them."
     },
     "Butler": {
       "dispatch_enabled": true,
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "time_windows": null
+      "time_windows": null,
+      "special_notes": "A W.C. volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them."
     },
     "Cambria": {
       "dispatch_enabled": true,
@@ -172,7 +163,8 @@
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "time_windows": null
+      "time_windows": null,
+      "special_notes": "Some W.C. volunteers here are not on Connecteam; see the dispatcher spreadsheet to call or text them."
     },
     "Chester": {
       "dispatch_enabled": true,
@@ -211,6 +203,13 @@
             "capture",
             "rvs_capture"
           ]
+        },
+        {
+          "name": "Tri-State Bird Rescue & Research (Delaware)",
+          "phone": "3027379543",
+          "for_issues": [
+            "capture"
+          ]
         }
       ],
       "species_scope": {
@@ -218,7 +217,7 @@
           "birds"
         ]
       },
-      "special_notes": "Dispatch C&T for birds only, plus transports. Other wildlife captures refer to Schuylkill Wildlife Rehab. Center (no RVS), Cricket Wildlife Center, Philadelphia Metro Wildlife Center, AARK Wildlife Center.  ",
+      "special_notes": "Dispatch C&T for birds only, plus transports. Other wildlife captures refer to Schuylkill Wildlife Rehab. Center (no RVS), Cricket Wildlife Center, Philadelphia Metro Wildlife Center, AARK Wildlife Center, Tri-State Delaware. A W.C. volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them.",
       "time_windows": null
     },
     "Clarion": {
@@ -263,76 +262,18 @@
     },
     "Clinton": {
       "dispatch_enabled": true,
-      "allowed_issues": [
-        "capture"
-      ],
-      "referral_targets": [
-        {
-          "name": "Centre Wildlife Care",
-          "phone": "8146920004",
-          "notes": "Refer transports and RVS here",
-          "for_issues": [
-            "transport",
-            "rvs_capture"
-          ]
-        }
-      ],
+      "allowed_issues": "all",
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures only. Refer transports and RVS to Centre Wildlife Care.",
+      "special_notes": "A C&T volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them.",
       "time_windows": null
     },
     "Columbia": {
       "dispatch_enabled": true,
-      "allowed_issues": [
-        "transport"
-      ],
-      "referral_targets": [
-        {
-          "name": "Good Samaritan Wildlife Center",
-          "phone": "5704472785",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Red Creek Wildlife Center",
-          "phone": "5707394393",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Helping Hands Wildlife Center",
-          "phone": "5704976414",
-          "notes": "Mammals & RVS; alt 570-385-3775",
-          "for_issues": [
-            "capture",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Episode 4 Wildlife Rehabilitation",
-          "phone": "5709055737",
-          "notes": "Mammals only",
-          "for_issues": [
-            "capture"
-          ]
-        },
-        {
-          "name": "T & D Cats of the World",
-          "phone": "5708373377",
-          "notes": "Songbirds only",
-          "for_issues": [
-            "capture"
-          ]
-        }
-      ],
+      "allowed_issues": "all",
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Enter dispatch for transports only. Refer capture/RVS calls to Good Samaritan Wildlife Center, Red Creek Wildlife Center, Helping Hands Wildlife Center (Mammals & RVS), Episode 4 Wildlife Rehabilitation (Mammals only), T & D Cats of the World (Songbirds only).",
+      "special_notes": "Kelly M. may be able to respond to RVS.",
       "time_windows": null
     },
     "Crawford": {
@@ -359,14 +300,13 @@
     "Delaware": {
       "dispatch_enabled": true,
       "allowed_issues": [
-        "capture",
         "transport"
       ],
       "referral_targets": [
         {
           "name": "Philadelphia Metro Wildlife Center",
           "phone": "2674169453",
-          "notes": "RVS finders + off-window",
+          "notes": "Refer non-transport calls + off-window",
           "for_issues": [
             "capture",
             "transport",
@@ -376,7 +316,17 @@
         {
           "name": "AARK Wildlife Center",
           "phone": "2152491938",
-          "notes": "RVS finders + off-window",
+          "notes": "Refer non-transport calls + off-window",
+          "for_issues": [
+            "capture",
+            "transport",
+            "rvs_capture"
+          ]
+        },
+        {
+          "name": "Tri-State Bird Rescue & Research (Delaware)",
+          "phone": "3027379543",
+          "notes": "Refer non-transport calls + off-window",
           "for_issues": [
             "capture",
             "transport",
@@ -385,7 +335,7 @@
         }
       ],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures and transports. C&T avail Wed 12PM-8PM, Thur 2PM-8PM, Sun 2PM-6PM; all calls outside those times need referred to rehab centers. Refer RVS finders to Philadelphia Metro Wildlife Center, AARK Wildlife Center.  ",
+      "special_notes": "Enter dispatch for transports only. C&T avail Wed 12PM-8PM, Thur 2PM-8PM, Sun 2PM-6PM; all calls outside those times need referred to rehab centers. Refer other calls to Philadelphia Metro Wildlife Center, AARK Wildlife Center, Tri-State Delaware.",
       "time_windows": null
     },
     "Elk": {
@@ -393,7 +343,7 @@
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Jane or Sue may respond depending on availability.  ",
+      "special_notes": "Jane or Sue may respond depending on availability. A W.C. volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them.",
       "time_windows": null
     },
     "Erie": {
@@ -441,7 +391,8 @@
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "time_windows": null
+      "time_windows": null,
+      "special_notes": "Enter dispatch for captures, transports and RVS, except fox with mange. Do not dispatch for fox with mange; refer those calls to PGC 833-742-9453."
     },
     "Forest": {
       "dispatch_enabled": true,
@@ -475,7 +426,7 @@
         }
       ],
       "species_scope": null,
-      "special_notes": "No volunteers. Enter dispatch for captures only. Refer transports to Tamarack Wildlife. Refer RVS to Humane Animal Wildlife Rescue or PGC. Sue to respond to Forest County as well.  ",
+      "special_notes": "No volunteers. Enter dispatch for captures only. Refer transports to Tamarack Wildlife. Refer RVS to Humane Animal Wildlife Rescue or PGC. Sue may respond depending on availability.",
       "time_windows": null
     },
     "Franklin": {
@@ -667,19 +618,9 @@
     "Lackawanna": {
       "dispatch_enabled": true,
       "allowed_issues": "all",
-      "referral_targets": [
-        {
-          "name": "PA Game Commission (PGC)",
-          "phone": "8337429453",
-          "notes": "refer captures/RVS here",
-          "for_issues": [
-            "capture",
-            "rvs_capture"
-          ]
-        }
-      ],
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures, RVS and transports. BLACKOUT: No C&T nor RVS C&T May 29-31; refer those callers to PGC.",
+      "special_notes": "A W.C. volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them.",
       "time_windows": null
     },
     "Lancaster": {
@@ -783,68 +724,30 @@
     "Lehigh": {
       "dispatch_enabled": true,
       "allowed_issues": "all",
+      "referral_targets": [],
+      "species_scope": null,
+      "special_notes": "Enter dispatch for captures, transports and RVS, then text Sue (Area Coordinator) to inform her. A C&T volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them.",
+      "time_windows": null
+    },
+    "Luzerne": {
+      "dispatch_enabled": true,
+      "allowed_issues": [
+        "capture",
+        "transport"
+      ],
       "referral_targets": [
-        {
-          "name": "Cricket Wildlife Center",
-          "phone": "7173819893",
-          "notes": "Off-window referral",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "AARK Wildlife Center",
-          "phone": "2152491938",
-          "notes": "Off-window referral",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Red Creek Wildlife Center",
-          "phone": "5707394393",
-          "notes": "Off-window referral",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Helping Hands Wildlife Center",
-          "phone": "5704976414",
-          "notes": "Off-window referral; alt 570-385-3775",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
         {
           "name": "Pocono Wildlife Rehab. Center",
           "phone": "5704020223",
-          "notes": "Off-window referral",
+          "notes": "Refer RVS calls here",
           "for_issues": [
-            "capture",
-            "transport",
             "rvs_capture"
           ]
         }
       ],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures, transports and RVS. C&T available after 5PM weekdays and weekends. Mon-Thurs before 5PM and Fri before 1PM refer caller to Cricket Wildlife Center, AARK Wildlife Center, Red Creek Wildlife Center, Helping Hands Wildlife Center, Pocono Wildlife Rehab. Center.",
-      "time_windows": null
-    },
-    "Luzerne": {
-      "dispatch_enabled": true,
-      "allowed_issues": "all",
-      "referral_targets": [],
-      "species_scope": null,
-      "time_windows": null
+      "time_windows": null,
+      "special_notes": "Enter dispatch for captures and transports. Refer RVS calls to Pocono Wildlife Rehab."
     },
     "Lycoming": {
       "dispatch_enabled": true,
@@ -918,7 +821,7 @@
           "bats"
         ]
       },
-      "special_notes": "Enter dispatch for captures; RVS bats only. Refer transports to Tamarack Wildlife. Refer non-bat RVS to Humane Animal Wildlife Rescue or PGC. Sue to respond to Mercer County as well.  ",
+      "special_notes": "Enter dispatch for captures; RVS bats only. Refer transports to Tamarack Wildlife. Refer non-bat RVS to Humane Animal Wildlife Rescue or PGC. Sue to respond to Mercer County as well. A volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them.",
       "time_windows": null
     },
     "Mifflin": {
@@ -926,7 +829,7 @@
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Jane may respond depending on availability.",
+      "special_notes": "Jane may respond depending on availability. A W.C. volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them. That volunteer transports to T & D Cats only, or as a last resort.",
       "time_windows": null
     },
     "Monroe": {
@@ -944,55 +847,11 @@
       "time_windows": null
     },
     "Montour": {
-      "dispatch_enabled": false,
+      "dispatch_enabled": true,
       "allowed_issues": "all",
-      "referral_targets": [
-        {
-          "name": "Good Samaritan Wildlife Center",
-          "phone": "5704472785",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Red Creek Wildlife Center",
-          "phone": "5707394393",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Helping Hands Wildlife Center",
-          "phone": "5704976414",
-          "notes": "Mammals & RVS; alt 570-385-3775",
-          "for_issues": [
-            "capture",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Episode 4 Wildlife Rehabilitation",
-          "phone": "5709055737",
-          "notes": "Mammals only",
-          "for_issues": [
-            "capture"
-          ]
-        },
-        {
-          "name": "T & D Cats of the World",
-          "phone": "5708373377",
-          "notes": "Songbirds only",
-          "for_issues": [
-            "capture"
-          ]
-        }
-      ],
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Do Not Enter Dispatch. No volunteers. Refer all calls to Good Samaritan Wildlife Center, Red Creek Wildlife Center, Helping Hands Wildlife Center (Mammals & RVS), Episode 4 Wildlife Rehabilitation (Mammals only), T & D Cats of the World (Songbirds only).",
+      "special_notes": "Kelly M. may be able to respond to RVS.",
       "time_windows": null
     },
     "Northampton": {
@@ -1004,13 +863,10 @@
     },
     "Northumberland": {
       "dispatch_enabled": true,
-      "allowed_issues": [
-        "capture",
-        "transport"
-      ],
+      "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures and transports (no RVS).",
+      "special_notes": "Kelly M. may be able to respond to RVS. A W.C. volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them.",
       "time_windows": null
     },
     "Perry": {
@@ -1067,34 +923,14 @@
         }
       ],
       "species_scope": null,
-      "special_notes": "Enter dispatch for transports only, after 2:00PM weekdays. Refer other calls to Schuylkill Wildlife Rehab. Center (no RVS), Philadelphia Metro Wildlife Center, AARK Wildlife Center, ACCT Philly, Philly Pigeon Rescue.  ",
+      "special_notes": "Enter dispatch for transports only, after 2:30PM weekdays. Valerie (C&T) may be able to respond; call before entering dispatch. Refer other calls to Schuylkill Wildlife Rehab. Center (no RVS), Philadelphia Metro Wildlife Center, AARK Wildlife Center, ACCT Philly, Philly Pigeon Rescue. For birds that have flown into windows in the city, point callers to the Bird Safe Philly website.",
       "time_windows": null
     },
     "Pike": {
       "dispatch_enabled": true,
       "allowed_issues": "all",
-      "referral_targets": [
-        {
-          "name": "Pocono Wildlife Rehab. Center",
-          "phone": "5704020223",
-          "notes": "Blackout May 29-31 referral",
-          "for_issues": [
-            "capture",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "PA Game Commission (PGC)",
-          "phone": "8337429453",
-          "notes": "Blackout May 29-31 referral",
-          "for_issues": [
-            "capture",
-            "rvs_capture"
-          ]
-        }
-      ],
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures, transports and RVS. BLACKOUT: No C&T nor RVS C&T May 29-31; refer callers to Pocono Wildlife or PGC.",
       "time_windows": null
     },
     "Potter": {
@@ -1118,44 +954,55 @@
     },
     "Schuylkill": {
       "dispatch_enabled": true,
-      "allowed_issues": "all",
-      "referral_targets": [],
-      "species_scope": null,
-      "time_windows": null
-    },
-    "Snyder": {
-      "dispatch_enabled": true,
       "allowed_issues": [
         "transport"
       ],
       "referral_targets": [
         {
-          "name": "Good Samaritan Wildlife Center",
-          "phone": "5704472785",
+          "name": "Red Creek Wildlife Center",
+          "phone": "5707394393",
           "for_issues": [
             "capture",
             "rvs_capture"
           ]
         },
         {
-          "name": "Centre Wildlife Care",
-          "phone": "8146920004",
+          "name": "Helping Hands Wildlife Center",
+          "phone": "5704976414",
+          "notes": "Mammals & RVS; alt 570-385-3775",
           "for_issues": [
             "capture",
             "rvs_capture"
           ]
         },
         {
-          "name": "T & D Cats of the World",
-          "phone": "5708373377",
-          "notes": "Songbirds only",
+          "name": "Raven Ridge",
+          "phone": "7178082652",
+          "notes": "RVS, Waterfowl, Water Birds and Birds of Prey",
           "for_issues": [
-            "capture"
+            "capture",
+            "rvs_capture"
+          ]
+        },
+        {
+          "name": "West Shore Wildlife Center",
+          "phone": "7172689574",
+          "for_issues": [
+            "capture",
+            "rvs_capture"
           ]
         }
       ],
       "species_scope": null,
-      "special_notes": "Enter dispatch for transports only. Transporter available evenings and weekends. Refer capture/RVS calls to Good Samaritan Wildlife Center, Centre Wildlife Care, T & D Cats of the World (Songbirds only).",
+      "time_windows": null,
+      "special_notes": "Enter dispatch for transports only. Refer RVS and capture calls to Red Creek Wildlife Center, Helping Hands Wildlife Center (Mammals & RVS), Raven Ridge (RVS, Waterfowl, Water Birds and Birds of Prey), West Shore Rehabilitation."
+    },
+    "Snyder": {
+      "dispatch_enabled": true,
+      "allowed_issues": "all",
+      "referral_targets": [],
+      "species_scope": null,
+      "special_notes": "Kelly M. may be able to respond to RVS.",
       "time_windows": null
     },
     "Somerset": {
@@ -1163,25 +1010,14 @@
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "time_windows": null
+      "time_windows": null,
+      "special_notes": "Enter dispatch for captures, transports and RVS, except fox with mange. Do not dispatch for fox with mange; refer those calls to PGC 833-742-9453. Other volunteers may respond depending on availability."
     },
     "Sullivan": {
-      "dispatch_enabled": false,
+      "dispatch_enabled": true,
       "allowed_issues": "all",
-      "referral_targets": [
-        {
-          "name": "PA Game Commission (PGC)",
-          "phone": "8337429453",
-          "notes": "Refer all calls here",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        }
-      ],
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Do Not Enter Dispatch. No volunteers. Refer all calls to PGC.",
       "time_windows": null
     },
     "Susquehanna": {
@@ -1205,65 +1041,17 @@
     },
     "Tioga": {
       "dispatch_enabled": true,
-      "allowed_issues": [
-        "capture",
-        "transport"
-      ],
-      "referral_targets": [
-        {
-          "name": "Good Samaritan Wildlife Center",
-          "phone": "5704472785",
-          "notes": "Refer RVS calls here",
-          "for_issues": [
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "PA Game Commission (PGC)",
-          "phone": "8337429453",
-          "notes": "Refer RVS calls here",
-          "for_issues": [
-            "rvs_capture"
-          ]
-        }
-      ],
+      "allowed_issues": "all",
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures and transports. Refer RVS to Good Samaritan Wildlife Center or PGC.",
       "time_windows": null
     },
     "Union": {
-      "dispatch_enabled": false,
+      "dispatch_enabled": true,
       "allowed_issues": "all",
-      "referral_targets": [
-        {
-          "name": "Good Samaritan Wildlife Center",
-          "phone": "5704472785",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Centre Wildlife Care",
-          "phone": "8146920004",
-          "for_issues": [
-            "capture",
-            "transport",
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "T & D Cats of the World",
-          "phone": "5708373377",
-          "notes": "Songbirds only",
-          "for_issues": [
-            "capture"
-          ]
-        }
-      ],
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Do Not Enter Dispatch. No volunteers. Refer all calls to Good Samaritan Wildlife Center, Centre Wildlife Care, T & D Cats of the World (Songbirds only).",
+      "special_notes": "Kelly M. may be able to respond to RVS.",
       "time_windows": null
     },
     "Venango": {
@@ -1296,7 +1084,7 @@
           "bats"
         ]
       },
-      "special_notes": "Enter dispatch for captures and transports; RVS bats only. Refer non-bat RVS to Humane Animal Wildlife Rescue or PGC. Sue to respond to Venango County as well.  ",
+      "special_notes": "Enter dispatch for captures and transports; RVS bats only. Refer non-bat RVS to Humane Animal Wildlife Rescue or PGC. Sue may respond depending on availability.",
       "time_windows": null
     },
     "Warren": {
@@ -1329,60 +1117,21 @@
           "bats"
         ]
       },
-      "special_notes": "Enter dispatch for captures and transports; RVS bats only. Refer non-bat RVS to Humane Animal Wildlife Rescue or PGC. Sue to respond to Warren County as well.  ",
+      "special_notes": "Enter dispatch for captures and transports; RVS bats only. Refer non-bat RVS to Humane Animal Wildlife Rescue or PGC. Sue may respond depending on availability. A W.C. volunteer here is not on Connecteam; see the dispatcher spreadsheet to call or text them.",
       "time_windows": null
     },
     "Washington": {
       "dispatch_enabled": true,
-      "allowed_issues": [
-        "capture",
-        "transport"
-      ],
-      "referral_targets": [
-        {
-          "name": "Humane Animal Rescue Wildlife Center",
-          "phone": "4123457300",
-          "notes": "HARP not accepting Waterfowl from Washington County",
-          "for_issues": [
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "Forest Friends",
-          "phone": "4127324076",
-          "notes": "RVS & Fawns",
-          "for_issues": [
-            "rvs_capture"
-          ]
-        },
-        {
-          "name": "PA Game Commission (PGC)",
-          "phone": "8337429453",
-          "for_issues": [
-            "rvs_capture"
-          ]
-        }
-      ],
+      "allowed_issues": "all",
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures and transports. Refer RVS calls to Humane Animal Rescue Wildlife Center, Forest Friends (RVS & Fawns), PGC. HARP not accepting Waterfowl from Washington County.",
       "time_windows": null
     },
     "Wayne": {
       "dispatch_enabled": true,
       "allowed_issues": "all",
-      "referral_targets": [
-        {
-          "name": "PA Game Commission (PGC)",
-          "phone": "8337429453",
-          "notes": "Blackout May 29-31: refer captures/RVS here",
-          "for_issues": [
-            "capture",
-            "rvs_capture"
-          ]
-        }
-      ],
+      "referral_targets": [],
       "species_scope": null,
-      "special_notes": "Enter dispatch for captures, RVS and transports. BLACKOUT: No C&T nor RVS C&T May 29-31; refer those callers to PGC.",
       "time_windows": null
     },
     "Westmoreland": {
@@ -1390,7 +1139,8 @@
       "allowed_issues": "all",
       "referral_targets": [],
       "species_scope": null,
-      "time_windows": null
+      "time_windows": null,
+      "special_notes": "Enter dispatch for captures, transports and RVS, except fox with mange. Do not dispatch for fox with mange; refer those calls to PGC 833-742-9453."
     },
     "Wyoming": {
       "dispatch_enabled": false,
