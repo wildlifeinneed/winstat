@@ -1,0 +1,90 @@
+[
+  {
+    "tag": "INPUT",
+    "type": "radio",
+    "id": null,
+    "cls": null,
+    "fontSize": "13.3333px",
+    "visible": true
+  },
+  {
+    "tag": "INPUT",
+    "type": "radio",
+    "id": null,
+    "cls": null,
+    "fontSize": "13.3333px",
+    "visible": true
+  },
+  {
+    "tag": "INPUT",
+    "type": "radio",
+    "id": null,
+    "cls": null,
+    "fontSize": "13.3333px",
+    "visible": true
+  },
+  {
+    "tag": "INPUT",
+    "type": "radio",
+    "id": null,
+    "cls": null,
+    "fontSize": "13.3333px",
+    "visible": true
+  },
+  {
+    "tag": "SELECT",
+    "type": "select-one",
+    "id": "animal-type",
+    "cls": null,
+    "fontSize": "14.5px",
+    "visible": true
+  },
+  {
+    "tag": "INPUT",
+    "type": "radio",
+    "id": null,
+    "cls": null,
+    "fontSize": "13.3333px",
+    "visible": true
+  },
+  {
+    "tag": "INPUT",
+    "type": "radio",
+    "id": null,
+    "cls": null,
+    "fontSize": "13.3333px",
+    "visible": true
+  },
+  {
+    "tag": "SELECT",
+    "type": "select-one",
+    "id": "county",
+    "cls": null,
+    "fontSize": "14.5px",
+    "visible": false
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": null,
+    "cls": "cross-post-addr",
+    "fontSize": "14.5px",
+    "visible": false
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "animal-address",
+    "cls": null,
+    "fontSize": "14.5px",
+    "visible": true
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "radius-mi",
+    "cls": null,
+    "fontSize": "14.5px",
+    "visible": true
+  }
+]

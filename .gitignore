@@ -48,3 +48,4 @@ node_modules/
 # (The March 24 copy predates this rule and is still tracked.)
 data/Spreadsheet of WIN Volunteers*.xlsx
 artifacts/git_sync.log
+artifacts/.git_sync_mode

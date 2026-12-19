@@ -1,0 +1,122 @@
+{
+  "a": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "offenders": []
+  },
+  "b": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "offenders": []
+  },
+  "c": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "offenders": [
+      {
+        "tag": "DIV",
+        "id": null,
+        "cls": "leaflet-tile-container leaflet-zoom-animated",
+        "right": 1617,
+        "width": 1600,
+        "left": 17
+      },
+      {
+        "tag": "IMG",
+        "id": null,
+        "cls": "leaflet-tile",
+        "right": 423,
+        "width": 256,
+        "left": 167
+      },
+      {
+        "tag": "IMG",
+        "id": null,
+        "cls": "leaflet-tile",
+        "right": 423,
+        "width": 256,
+        "left": 167
+      },
+      {
+        "tag": "svg",
+        "id": null,
+        "cls": null,
+        "right": 408,
+        "width": 427,
+        "left": -19
+      }
+    ]
+  },
+  "d": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "offenders": [
+      {
+        "tag": "DIV",
+        "id": null,
+        "cls": "leaflet-tile-container leaflet-zoom-animated",
+        "right": 1617,
+        "width": 1600,
+        "left": 17
+      },
+      {
+        "tag": "svg",
+        "id": null,
+        "cls": null,
+        "right": 429,
+        "width": 468,
+        "left": -39
+      },
+      {
+        "tag": "IMG",
+        "id": null,
+        "cls": "leaflet-tile",
+        "right": 423,
+        "width": 256,
+        "left": 167
+      },
+      {
+        "tag": "IMG",
+        "id": null,
+        "cls": "leaflet-tile",
+        "right": 423,
+        "width": 256,
+        "left": 167
+      },
+      {
+        "tag": "IMG",
+        "id": null,
+        "cls": "leaflet-tile",
+        "right": 423,
+        "width": 256,
+        "left": 167
+      },
+      {
+        "tag": "IMG",
+        "id": null,
+        "cls": "leaflet-tile",
+        "right": 423,
+        "width": 256,
+        "left": 167
+      }
+    ]
+  },
+  "dHitTest": {
+    "found": true,
+    "rect": {
+      "top": 10,
+      "left": 346,
+      "right": 380,
+      "bottom": 44,
+      "width": 34,
+      "height": 34
+    },
+    "inViewport": true,
+    "elementAtCenter": "BUTTON.map-fs-btn",
+    "isButtonItself": true
+  }
+}
