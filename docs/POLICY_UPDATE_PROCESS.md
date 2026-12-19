@@ -228,3 +228,4 @@ This keeps the automatic snapshot, so the previous version stays restorable in
 |---|---|---|
 | 2026-06 | update March 24 | Initial hand transcription |
 | 2026-12-19 | updated Dec 5 | 33 counties; blackouts removed; Area 08 now dispatches all; Adams/Schuylkill/Delaware transport-only; volunteer contacts replaced with spreadsheet pointers |
+| 2026-12-19 | updated Dec 5 (re-run) | Dry run of the full process; no county changes. Added `_last_reviewed` to test the automatic Push policy live workflow |
