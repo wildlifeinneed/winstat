@@ -99,7 +99,7 @@ Lists discrepancies only; it does not change the policy:
 Make sure the Monday counts are current: the report prints the
 `generated_at` of the capacity file. If the local copy is old, `git pull`
 first, or pass `--capacity` a fresh copy saved from
-`https://wildlifeinneed.github.io/data/county_capacity.json`. Volunteer names
+`https://wildlifeinneed.github.io/winstat/data/county_capacity.json`. Volunteer names
 and phones are never printed.
 
 Send the list to the sheet's owner; nothing in the policy depends on the
@@ -169,7 +169,7 @@ The Policy Editor has no file upload, so save the pushed file through the same
 the previous version stays restorable in **Version History**.
 
 1. Wait ~1 minute after the push, then open
-   `https://wildlifeinneed.github.io/policy-editor.html`.
+   `https://wildlifeinneed.github.io/winstat/policy-editor.html`.
 2. Open the browser's developer console (Safari: Develop → Show JavaScript
    Console; Chrome: View → Developer → JavaScript Console) and paste:
 
