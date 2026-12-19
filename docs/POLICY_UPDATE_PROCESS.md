@@ -53,6 +53,10 @@ facilities) to the repo on GitHub every day; your Mac only gets it on a pull.
 Before starting, make sure nothing is half-done (`git status` clean apart from
 untracked scratch), then:
 
+Double-click **`tools/git_sync.command`** in Finder (it opens Terminal, pulls,
+and pushes any local commits; output is also saved to
+`artifacts/git_sync.log`). Or in Terminal:
+
 ```bash
 cd ~/Projects/PA-Wildlife-Rehab
 git pull --rebase origin main
@@ -151,6 +155,8 @@ Optionally open `docs/policy-editor.html` locally (served via
 changed counties.
 
 ### 5. Commit and push the repo copy
+
+Commit, then double-click `tools/git_sync.command` (pull + push), or:
 
 ```bash
 git pull --rebase origin main

@@ -47,3 +47,4 @@ node_modules/
 # Keep local copies here for tools/policy_sheet_diff.py, never commit them.
 # (The March 24 copy predates this rule and is still tracked.)
 data/Spreadsheet of WIN Volunteers*.xlsx
+artifacts/git_sync.log
