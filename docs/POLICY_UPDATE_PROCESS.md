@@ -61,6 +61,34 @@ The output lists added/removed/changed rows per Area. Rows that only moved
 (e.g. a county re-sorted) or only changed volunteer counts need no policy edit:
 counts come live from Monday, not from the policy.
 
+### 1b. Audit the sheet against the app's data
+
+```bash
+python3 tools/policy_sheet_audit.py "data/<new sheet>.xlsx" --md /tmp/sheet_audit.md
+```
+
+Lists discrepancies only; it does not change the policy:
+
+1. **Volunteer counts per county**: sheet vs Monday (`county_capacity.json`).
+   Sheet *C & T* = all C&T volunteers (Monday `ct_no_rvs` + `ct_rvs`),
+   *RVS C & T* = `ct_rvs`, *W.C.* = `courier`. Monday is the system of
+   record, so a mismatch usually means the sheet needs updating (or a
+   volunteer's roles/county in Monday are wrong).
+2. **County coverage**: counties in the sheet but not in the policy, and the
+   reverse.
+3. **Facility phones**: numbers written in the sheet that differ from
+   `facilities.json` / `rehabbers.json`. The app numbers win; send the list to
+   whoever maintains the sheet.
+
+Make sure the Monday counts are current: the report prints the
+`generated_at` of the capacity file. If the local copy is old, `git pull`
+first, or pass `--capacity` a fresh copy saved from
+`https://wildlifeinneed.github.io/data/county_capacity.json`. Volunteer names
+and phones are never printed.
+
+Send the list to the sheet's owner; nothing in the policy depends on the
+sheet's counts (the dispatcher reads live counts from Monday).
+
 ### 2. Confirm the live policy matches the repo file
 
 Open `https://pa-wildlife-dispatcher.winstat.workers.dev/?mode=policy` and
