@@ -147,14 +147,14 @@
         "total": 1
       },
       "ct_rvs": {
-        "available": 2,
+        "available": 3,
         "marginal_volunteers": [],
         "total": 3
       }
     },
     "Blair": {
       "courier": {
-        "available": 3,
+        "available": 4,
         "marginal_volunteers": [],
         "total": 4
       },
@@ -1140,7 +1140,7 @@
       }
     }
   },
-  "generated_at": "2026-12-19T15:25:38Z",
+  "generated_at": "2026-12-20T15:36:55Z",
   "source_board_id": "9092079933",
   "source_group_id": "topics,group_mkw838ad"
 }
