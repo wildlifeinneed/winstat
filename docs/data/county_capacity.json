@@ -145,7 +145,7 @@
     },
     "Blair": {
       "courier": {
-        "available": 3,
+        "available": 2,
         "marginal_volunteers": [],
         "total": 4
       },
@@ -1158,7 +1158,7 @@
       }
     }
   },
-  "generated_at": "2026-12-24T17:08:12Z",
+  "generated_at": "2026-12-25T17:09:36Z",
   "source_board_id": "9092079933",
   "source_group_id": "topics,group_mkw838ad"
 }
