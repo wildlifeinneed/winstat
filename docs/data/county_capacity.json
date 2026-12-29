@@ -596,14 +596,9 @@
     },
     "Lancaster": {
       "courier": {
-        "available": 1,
-        "marginal_volunteers": [
-          {
-            "availability_note": "Available Weekdays after 5PM, Weekends",
-            "connecteam_user": true
-          }
-        ],
-        "total": 1
+        "available": 2,
+        "marginal_volunteers": [],
+        "total": 2
       },
       "ct_no_rvs": {
         "available": 0,
@@ -1158,7 +1153,7 @@
       }
     }
   },
-  "generated_at": "2026-12-28T20:42:16Z",
+  "generated_at": "2026-12-29T17:49:50Z",
   "source_board_id": "9092079933",
   "source_group_id": "topics,group_mkw838ad"
 }
