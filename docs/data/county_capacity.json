@@ -35,9 +35,9 @@
     },
     "Allegheny": {
       "courier": {
-        "available": 10,
+        "available": 5,
         "marginal_volunteers": [],
-        "total": 11
+        "total": 6
       },
       "ct_no_rvs": {
         "available": 1,
@@ -194,9 +194,9 @@
     },
     "Butler": {
       "courier": {
-        "available": 4,
+        "available": 3,
         "marginal_volunteers": [],
-        "total": 4
+        "total": 3
       },
       "ct_no_rvs": {
         "available": 0,
@@ -318,7 +318,7 @@
     },
     "Clinton": {
       "courier": {
-        "available": 1,
+        "available": 0,
         "marginal_volunteers": [
           {
             "availability_note": "Avail after 5pm: Mon, Tues, Thurs, Fri; After 1pm Wed; Weekends. Varies, Unavail 11/2-11/16, 12/14-1/1/27, but contact if emergency",
@@ -399,8 +399,17 @@
         "total": 1
       },
       "ct_no_rvs": {
-        "available": 2,
-        "marginal_volunteers": [],
+        "available": 1,
+        "marginal_volunteers": [
+          {
+            "availability_note": "Avail after 5PM but varies Mon, Wed, Thurs; Avail varies weekends, Avail Fri 5PM-8PM; Unavail 1/1/27-4/1/27",
+            "connecteam_user": true
+          },
+          {
+            "availability_note": "Contact for availability",
+            "connecteam_user": true
+          }
+        ],
         "total": 2
       },
       "ct_rvs": {
@@ -662,7 +671,7 @@
     },
     "Lehigh": {
       "courier": {
-        "available": 4,
+        "available": 3,
         "marginal_volunteers": [],
         "total": 4
       },
@@ -1153,7 +1162,7 @@
       }
     }
   },
-  "generated_at": "2026-12-31T17:46:46Z",
+  "generated_at": "2027-01-01T18:01:33Z",
   "source_board_id": "9092079933",
   "source_group_id": "topics,group_mkw838ad"
 }
